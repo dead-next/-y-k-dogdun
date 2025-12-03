@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doğum Günü</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f8cce0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      color: #d4006e;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .notification {
+      position: absolute;
+      top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      display: none;
+      width: 85%;
+      max-width: 300px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .buttons {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #ff7bbf;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    /* Siyah ekran */
+    #blackScreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: black;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 1.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="mainTitle">İyi ki Doğdun Haktos</h1>
+
+  <!-- Bildirim kutusu -->
+  <div id="notif1" class="notification">
+    <p>Hiç barışmayacak mıyız?</p>
+    <div class="buttons">
+      <button onclick="notif1Response('gerek')">gerek yok</button>
+      <button onclick="notif1Response('bilmiyorum')">bilmiyorum</button>
+    </div>
+  </div>
+
+  <div id="notif2" class="notification">
+    <p>Ben senin hayatında olmak istiyorum.</p>
+    <div class="buttons">
+      <button onclick="notif2Response('git')">al kendini git ya</button>
+      <button onclick="notif2Response('belki')">belki bi gün</button>
+    </div>
+  </div>
+
+  <div id="notif3_reject" class="notification">
+    <p>Her şey için teşekkürler. Seni unutmayacağım bal.</p>
+    <div class="buttons">
+      <button onclick="window.location.href='https://www.youtube.com/watch?v=rUwXlle4MGE&list=RDrUwXlle4MGE&start_radio=1'">tamam</button>
+    </div>
+  </div>
+
+  <div id="notif3_time" class="notification">
+    <p>ya zaman yoksa</p>
+    <div class="buttons">
+      <button onclick="endRedirect(this)">vardır</button>
+      <button onclick="endRedirect(this)">vardır</button>
+    </div>
+  </div>
+
+  <!-- Siyah ekran -->
+  <div id="blackScreen">bilmeni istiyorum</div>
+
+  <script>
+    // İlk bildirim 2 saniye sonra açılır
+    setTimeout(() => {
+      document.getElementById('notif1').style.display = 'block';
+    }, 2000);
+
+    function notif1Response(choice) {
+      document.getElementById('notif1').style.display = 'none';
+
+      if (choice === 'bilmiyorum') {
+        document.body.style.background = 'black';
+        document.getElementById('mainTitle').style.display = 'none';
+        document.getElementById('blackScreen').style.display = 'flex';
+        return;
+      }
+
+      document.getElementById('notif2').style.display = 'block';
+    }
+
+    function notif2Response(choice) {
+      document.getElementById('notif2').style.display = 'none';
+
+      if (choice === 'git') {
+        document.getElementById('notif3_reject').style.display = 'block';
+      } else {
+        document.getElementById('notif3_time').style.display = 'block';
+      }
+    }
+
+    let pressCount = 0;
+
+    function endRedirect(btn) {
+      pressCount++;
+      btn.style.transform = 'scale(' + (1 - pressCount * 0.2) + ')';
+
+      if (pressCount >= 3) {
+        window.location.href = "https://www.youtube.com/watch?v=rUwXlle4MGE&list=RDrUwXlle4MGE&start_radio=1";
+      }
+    }
+  </script>
+
+</body>
+</html>
